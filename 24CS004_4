@@ -206,3 +206,41 @@
   </script>
 </body>
 </html>
+<div>
+    <button id="themeSwitcher">Switch to Dark Theme</button>
+</div>
+
+<script>
+    const themeSwitcher = document.getElementById('themeSwitcher');
+    let isDarkTheme = false;
+
+    themeSwitcher.addEventListener('click', () => {
+        document.body.classList.toggle('dark-theme');
+        isDarkTheme = !isDarkTheme;
+        themeSwitcher.textContent = isDarkTheme ? 'Switch to Light Theme' : 'Switch to Dark Theme';
+    });
+
+    // Add dark theme styles
+    const style = document.createElement('style');
+    style.textContent = `
+        .dark-theme {
+            background: #2c2c2c;
+            color: #ffffff;
+        }
+        .dark-theme header {
+            background: #3a3a3a;
+        }
+        .dark-theme .popup {
+            background: #4a4a4a;
+            color: #ffffff;
+        }
+        .dark-theme .faq {
+            background: #3a3a3a;
+            color: #ffffff;
+        }
+        .dark-theme footer {
+            color: #b0b0b0;
+        }
+    `;
+    document.head.appendChild(style);
+</script>
